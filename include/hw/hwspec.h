@@ -72,4 +72,4 @@
 #define DAC_WIDTH_BITS                      6U
 #define DAC_WIDTH_MAX_VALUE                 64U
 
-#define HAL_IMPL_USART_BAUD                 10000U
+#define HAL_IMPL_USART_BAUD                 38400 // 38.4kbps
