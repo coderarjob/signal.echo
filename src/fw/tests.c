@@ -347,6 +347,9 @@ static inline void i2c_test_exit()
         HAL_LOOP_DELAY (I2C_TEST_SCL_HOLD_DELAY / 2);                        \
     } while (0)
 
+#define I2C_RW_BIT_READ  1
+#define I2C_RW_BIT_WRITE 0
+
 static inline void i2c_start()
 {
     // Start bit: SDA pulled low while SCL is high.
@@ -388,12 +391,16 @@ static void i2c_send_byte (uint8_t b)
 void i2c_test()
 {
     i2c_test_init();
-    while (!mode_is_dirty()) {
+    for (unsigned i = 0; !mode_is_dirty(); i++) {
         // Start the packet
         i2c_start();
 
-        // Send address, always is 0x5
-        i2c_send_byte ((5 << 1) | 1); // Address = 5, R/W bit = 1
+        // Send address byte. There are two parts: Address (7 bits) + R/W bit = (1 bit)
+        // Address starts with 0, ends with 127 then repeats, RW bit is WRITE (0) if address is
+        // divisible by 7 otherwise its READ (0).
+        uint8_t addr = (uint8_t)i << 1;
+        uint8_t rw = (addr % 7) == 0 ? I2C_RW_BIT_WRITE : I2C_RW_BIT_READ;
+        i2c_send_byte (addr | rw);
 
         // Send data as ASCII string
         for (char* c = I2C_TEST_STRING; *c != '\0'; c++) {
