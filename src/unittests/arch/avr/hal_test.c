@@ -8,24 +8,24 @@
  * Mocking AVR registers & LIBC functions
  * ====================================================*/
 uint8_t porta, ddra, pina;
-#define PORTA (*(&porta))
-#define DDRA  (*(&ddra))
-#define PINA  (*(&pina))
+#define PORTA porta
+#define DDRA  ddra
+#define PINA  pina
 
 uint8_t portb, ddrb, pinb;
-#define PORTB (*(&portb))
-#define DDRB  (*(&ddrb))
-#define PINB  (*(&pinb))
+#define PORTB portb
+#define DDRB  ddrb
+#define PINB  pinb
 
 uint8_t portc, ddrc, pinc;
-#define PORTC (*(&portc))
-#define DDRC  (*(&ddrc))
-#define PINC  (*(&pinc))
+#define PORTC portc
+#define DDRC  ddrc
+#define PINC  pinc
 
 uint8_t portd, ddrd, pind;
-#define PORTD (*(&portd))
-#define DDRD  (*(&ddrd))
-#define PIND  (*(&pind))
+#define PORTD portd
+#define DDRD  ddrd
+#define PIND  pind
 
 YT_DECLARE_FUNC_VOID (_delay_loop_2, uint16_t);
 YT_DECLARE_FUNC_VOID (sei);
