@@ -1,5 +1,9 @@
 #pragma once
 
+#if defined(UNITTESTS) && !defined(HAL_UNITTEST)
+    #error "Should not be included when building general unittests"
+#endif // !defined (UNITTESTS)
+
 #include <stdint.h>
 #if !defined(UNITTESTS)
     #include <util/delay_basic.h>

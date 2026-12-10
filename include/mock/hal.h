@@ -3,6 +3,10 @@
 #include <stdint.h>
 #include <yukti.h>
 
+#if !defined(UNITTESTS)
+    #error "Must not be included when building firmware"
+#endif // !defined (UNITTESTS)
+
 #define HAL_GPIO_A      0
 #define HAL_GPIO_A_PIN0 0
 #define HAL_GPIO_A_PIN1 1

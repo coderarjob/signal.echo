@@ -12,9 +12,9 @@ $(call link_target,utils_test)
 # ==================================================================
 $(ARCH)_hal_test_SRC := $(SRC_DIR)arch/$(ARCH)/hal_test.c
 
-$(ARCH)_hal_test_CFLAGS := $(cc_flags)
+$(ARCH)_hal_test_CFLAGS := $(cc_flags) -DHAL_UNITTEST
 $(ARCH)_hal_test_LDFLAGS := $(ld_flags)
-$(ARCH)_hal_test_DEP := -DHAL_UNITTEST
+$(ARCH)_hal_test_DEP :=
 
 $(call compile_target,$(ARCH)_hal_test)
 $(call link_target,$(ARCH)_hal_test)
