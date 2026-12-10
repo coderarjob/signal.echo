@@ -50,6 +50,8 @@
 #define HAL_GPIO_MAX    HAL_GPIO_D
 #define HAL_GPIO_MIN    HAL_GPIO_A
 
+#define HAL_STORAGE_TYPE_PROGRAM_MEM
+
 typedef enum HAL_Interrupts {
     HAL_Interrupt_External0,
     HAL_Interrupt_Timer0_Overflow
@@ -58,6 +60,7 @@ typedef enum HAL_Interrupts {
 void HAL_IO_OUT_WRITE_BITS (uint8_t, uint8_t, uint8_t, uint8_t);
 void HAL_IO_OUT_WRITE (uint8_t, uint8_t);
 uint8_t HAL_IO_IN_READ (uint8_t);
+uint8_t HAL_PROGRAM_MEM_READ_BYTE (const uint8_t*);
 void HAL_IO_OUT_LOW (uint8_t, uint8_t);
 void HAL_IO_OUT_HIGH (uint8_t, uint8_t);
 void HAL_IO_MAKE_INPUT_NO_PULLUP (uint8_t, uint8_t);

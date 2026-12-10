@@ -13,6 +13,10 @@ bool mode_is_dirty_after_some_iterations_handler()
     return mode_is_dirty_fake.invokeCount > *((unsigned int*)mode_is_dirty_fake.resources);
 }
 
+uint8_t program_memory_byte_read_handler(const uint8_t* addr) {
+    return *addr;
+}
+
 YT_TEST (test, usart_test_normal)
 {
     unsigned int iter_num        = 2;
@@ -263,6 +267,7 @@ YT_TEST (am, am_wave_normal)
     unsigned int iter_num        = 1;
     mode_is_dirty_fake.resources = &iter_num;
     mode_is_dirty_fake.handler   = mode_is_dirty_after_some_iterations_handler;
+    HAL_PROGRAM_MEM_READ_BYTE_fake.handler = program_memory_byte_read_handler;
 
     YT_MUST_CALL_IN_ORDER (HAL_IO_MAKE_OUTPUT, YT_V (ANALOG_OUTPUT_GPIO),
                            YT_V (ANALOG_OUTPUT_PIN_MASK));
@@ -304,6 +309,7 @@ YT_TEST (sine, sine_wave_normal)
     unsigned int iter_num        = 1;
     mode_is_dirty_fake.resources = &iter_num;
     mode_is_dirty_fake.handler   = mode_is_dirty_after_some_iterations_handler;
+    HAL_PROGRAM_MEM_READ_BYTE_fake.handler = program_memory_byte_read_handler;
 
     YT_MUST_CALL_IN_ORDER (HAL_IO_MAKE_OUTPUT, YT_V (ANALOG_OUTPUT_GPIO),
                            YT_V (ANALOG_OUTPUT_PIN_MASK));

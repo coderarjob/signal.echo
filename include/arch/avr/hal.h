@@ -6,6 +6,7 @@
 
 #include <stdint.h>
 #if !defined(UNITTESTS)
+    #include <avr/pgmspace.h>
     #include <util/delay_basic.h>
     #include <avr/interrupt.h>
     #include <avr/io.h>
@@ -70,6 +71,9 @@ static inline bool hal_usart_is_transmit_complete()
         BIT_CLEAR_MASK (gpio##_DDR_REG, mask);        \
         BIT_SET_MASK (gpio##_PORT_REG, mask);         \
     } while (0)
+
+#define HAL_PROGRAM_MEM_READ_BYTE(addr) pgm_read_byte (addr)
+#define HAL_STORAGE_TYPE_PROGRAM_MEM PROGMEM
 
 /* ==============================================================================
  * Users of hal must provide these items
@@ -136,6 +140,7 @@ __attribute__ ((noreturn)) void hal_impl_panic();
 #define HAL_IO_MAKE_OUTPUT(gpio, mask)            AVR_HAL_IO_MAKE_OUTPUT (gpio, mask)
 
 #define HAL_LOOP_DELAY(count)                     _delay_loop_2 (count)
+#define HAL_EEPROM_READ_BYTE(addr)                AVR_HAL_EEPROM_READ_BYTE (addr)
 
 typedef enum HAL_Interrupts {
     HAL_Interrupt_External0       = AVR_HAL_INTERRUPTS_EXT_INTERRUPT0,
