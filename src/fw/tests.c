@@ -372,8 +372,12 @@ static void i2c_send_byte (uint8_t b)
         I2C_TEST_SCL_HIGH();
     }
 
-    // Send ACK
-    // One extra clock pulse when SDA is low
+    // Send clock for the ACK bit
+    // In actual circuit after the SCL becomes low the controller should release the SDA pin which
+    // should then be driven LOW by the target to acknowledge the previous byte, here since there is
+    // no target we are acknowledging it in the demo signal (and be complaint with the Spec, leaving
+    // it high would mean the target is not present and ideally the controller should stop sending).
+    // The target can drive the line since the SDA is common collector.
     I2C_TEST_SCL_LOW();
     I2C_TEST_SDA_LOW();
     I2C_TEST_SCL_HIGH();
@@ -388,7 +392,7 @@ void i2c_test()
         i2c_start();
 
         // Send address byte. There are two parts: Address (7 bits) + R/W bit = (1 bit)
-        // Address starts with 0, ends with 127 then repeats, RW bit is WRITE (0) if address is
+        // Address starts with 0, ends with 0x7F then repeats, RW bit is WRITE (0) if address is
         // divisible by 7 otherwise its READ (0).
         uint8_t addr = (uint8_t)i << 1;
         uint8_t rw = (addr % 7) == 0 ? I2C_RW_BIT_WRITE : I2C_RW_BIT_READ;
